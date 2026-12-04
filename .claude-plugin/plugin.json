@@ -1,0 +1,23 @@
+{
+  "name": "discovery-architecture",
+  "displayName": "Discovery & Architecture",
+  "version": "0.1.0",
+  "description": "Conduce el Discovery & Architecture de cualquier proyecto y genera documentación trazable, preguntando al aprobador cada punto abierto con una recomendación investigada.",
+  "author": {
+    "name": "Rafael Rojas"
+  },
+  "homepage": "https://github.com/RafaelRojasCov/discovery-architecture-skill",
+  "repository": "https://github.com/RafaelRojasCov/discovery-architecture-skill",
+  "license": "MIT",
+  "keywords": [
+    "architecture",
+    "discovery",
+    "adr",
+    "documentation",
+    "requirements"
+  ],
+  "agents": [
+    "./.claude-plugin/agents/arch_decision_researcher.md",
+    "./.claude-plugin/agents/arch_consistency_auditor.md"
+  ]
+}
