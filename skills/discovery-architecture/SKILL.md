@@ -2,11 +2,13 @@
 name: discovery-architecture
 description: >-
   Conduce la fase de Discovery & Architecture de cualquier proyecto de software
-  (app, SaaS, API, plataforma de datos, herramienta interna, producto con IA…) y
+  (app, SaaS, API, plataforma de datos, herramienta interna, producto con IA,
+  videojuego…) y
   genera un árbol de documentación con IDs estables y trazabilidad completa:
   registro de decisiones, PRD, requerimientos, reglas de negocio, glosario,
-  riesgos, ADR, modelo de dominio, datos, contratos, seguridad, pruebas, roadmap
-  y backlog, más los documentos condicionales que el proyecto necesite. En cada
+  riesgos, accesibilidad, ADR, modelo de dominio, datos, contratos, seguridad,
+  pruebas, roadmap y backlog, más los documentos condicionales que el proyecto
+  necesite (design system, marca, dirección de arte…). En cada
   punto no confirmado investiga la opción más recomendada y la plantea al
   aprobador como pregunta interactiva con la recomendación como primera opción.
   Usa los revisores Goldfish de EGM para revisar con ojos frescos. Úsalo cuando
@@ -118,6 +120,13 @@ corresponda (ver «Retomar un proyecto»).
    - restricciones duras (stack, nube, on-premise, integraciones obligatorias);
    - regulación o cumplimiento aplicable, si lo hay (sector, país, datos
      personales, accesibilidad);
+   - si hay interfaz para personas: **nivel de accesibilidad objetivo**, que
+     se registra como DEC (recomendación por defecto: WCAG 2.2 AA en apps y
+     web; en videojuegos, nivel básico o intermedio de las Game Accessibility
+     Guidelines o las Xbox Accessibility Guidelines). Es una pregunta
+     propia, no una parte de la de regulación;
+   - identidad visual: si hay marca propia, y si hay contenido visual o
+     sonoro propio y de dónde sale (equipo, encargo, packs, IA generativa);
    - configuración del proceso (tabla de arriba): rol aprobador, fases,
      códigos de bloqueo, idioma, tamaño.
 4. Activa los documentos condicionales evaluando cada condición del catálogo
@@ -184,9 +193,11 @@ Sigue `references/question-protocol.md`. En resumen:
 Redacta o actualiza en orden de dependencia (cada documento solo referencia a
 los anteriores):
 
-1. GLOSSARY → BR → FR → NFR → RISKS (y REGULATORY si está activo)
+1. GLOSSARY → BR → FR → NFR → RISKS (y REGULATORY si está activo) →
+   ACCESSIBILITY
 2. ADR
-3. architecture/OVERVIEW → C4 → documentos condicionales de arquitectura
+3. design/ activos (BRAND → DESIGN_SYSTEM → ART_DIRECTION) →
+   architecture/OVERVIEW → C4 → documentos condicionales de arquitectura
    activos
 4. domain/ (README y un documento por módulo)
 5. database/ → api/ (o la interfaz que corresponda: eventos, CLI, SDK)

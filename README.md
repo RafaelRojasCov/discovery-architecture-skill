@@ -3,9 +3,10 @@
 Skill para agentes de código que conduce la fase de **Discovery & Architecture**
 de cualquier proyecto de software y genera documentación con trazabilidad
 completa: registro de decisiones, PRD, requerimientos funcionales y no
-funcionales, reglas de negocio, glosario, riesgos, ADR, modelo de dominio,
-datos, contratos, seguridad, pruebas, roadmap y backlog, más los documentos que
-el proyecto necesite (multi-tenant, pagos, IA, integraciones, regulación…).
+funcionales, reglas de negocio, glosario, riesgos, accesibilidad, ADR, modelo de
+dominio, datos, contratos, seguridad, pruebas, roadmap y backlog, más los
+documentos que el proyecto necesite (multi-tenant, pagos, IA, integraciones,
+regulación, design system, marca, dirección de arte para videojuegos…).
 
 En cada punto no confirmado, el agente **investiga la opción más recomendada** y
 la plantea como pregunta interactiva, con la recomendación como primera opción.

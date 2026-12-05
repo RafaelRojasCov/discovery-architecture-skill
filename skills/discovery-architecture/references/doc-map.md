@@ -18,7 +18,8 @@ docs/
 │   ├── BUSINESS_RULES.md         BR-<ÁREA>-NNN
 │   ├── MVP_SCOPE.md              dentro / modelado pero deshabilitado / fuera / dependencias para lanzar (o el primer hito)
 │   ├── GLOSSARY.md               lenguaje ubicuo, módulos, entidades y estados canónicos
-│   └── RISKS.md                  RISK-<C|R|T|P>-NNN con probabilidad, impacto, mitigación y fase
+│   ├── RISKS.md                  RISK-<C|R|T|P>-NNN con probabilidad, impacto, mitigación y fase
+│   └── ACCESSIBILITY.md          (si hay interfaz para personas) nivel objetivo decidido por DEC, estándar, alcance por fase, verificación; lo implementan los NFR-ACC
 ├── architecture/
 │   ├── OVERVIEW.md               principios, patrones que NO se aplican aún, módulos, dependencias permitidas, capas, comunicación, flujos clave
 │   ├── TECH_STACK.md             stack y comparativas
@@ -59,7 +60,10 @@ recomendación). Registra los activos en la configuración del proceso.
 | Monetización o planes con límites | `domain/ENTITLEMENTS.md` (+ código «Bloquea» propio si conviene) | Planes, límites, cómo se evalúan, cambios de plan. |
 | Comportamiento configurable sin desplegar (parámetros, feature flags, reglas por cliente) | `architecture/DATA_DRIVEN_ARCHITECTURE.md` | Catálogo canónico de claves con valor por defecto, precedencia, versionado, ciclo de vida de flags. |
 | App móvil o desktop | `architecture/FRONTEND.md` (o `MOBILE.md`) | Stack, navegación, offline, actualización, publicación en tiendas. |
-| Interfaz web o design system propio | `architecture/FRONTEND.md` | Arquitectura del cliente, design system, accesibilidad. |
+| Interfaz web | `architecture/FRONTEND.md` | Arquitectura del cliente; referencia `design/DESIGN_SYSTEM.md` y `product/ACCESSIBILITY.md` en vez de repetirlos. |
+| Interfaz para personas (app, web, escritorio, menús y HUD de un juego) | `design/DESIGN_SYSTEM.md` | Tokens (color con contraste mínimo, tipografía, espaciado, radios, elevación, transparencias y desenfoques, movimiento), componentes y sus estados, modo claro/oscuro, iconografía, densidad; cada token se liga a los NFR-ACC que cumple. |
+| Marca propia de cara al público | `design/BRAND.md` | Nombre y su registro (pendiente en REGULATORY), logo y usos, paleta y tipografía de marca, voz y tono, qué hereda DESIGN_SYSTEM de la marca. |
+| Videojuego, o producto con contenido visual o sonoro propio (personajes, escenarios, ilustración, animación, música) | `design/ART_DIRECTION.md` (+ `design/briefs/` por encargo) | Pilares visuales y sonoros, paleta maestra y colores reservados (jugador, enemigo, peligro), reglas de silueta y legibilidad, escala y resolución, reglas de animación, una ficha por tipo de asset (personajes, enemigos, escenarios, armas y poderes, UI/HUD, VFX, música, SFX), origen y licencia de cada tipo (equipo, encargo, pack, IA), referencias y concept art enlazados, y una checklist de aceptación de assets trazada a AC. El skill no produce concept art: lo pide, estructura el documento y puede redactar los briefs. |
 | Componentes de IA/LLM | `architecture/AI.md` + ADR | Modelos y proveedor, prompts y versionado, evaluación, costos y cuotas, datos enviados, seguridad (inyección), fallback, observabilidad. |
 | Integraciones con sistemas externos | `architecture/INTEGRATIONS.md` | Por sistema: protocolo, autenticación, contratos, errores, reintentos, idempotencia, SLA, dueño. |
 | Procesamiento asíncrono, eventos o colas | sección en OVERVIEW o `architecture/MESSAGING.md` + ADR | Patrón (outbox, broker), garantías de entrega, orden, reintentos, DLQ. |
@@ -114,6 +118,9 @@ Copia esta tabla en `docs/README.md` §2, adaptada a los documentos activos:
 | Agregados, invariantes, estados y eventos de un módulo | `domain/<MÓDULO>.md` |
 | Tablas y columnas | `database/DATA_DICTIONARY.md` |
 | ¿Qué se acepta como terminado? | `testing/ACCEPTANCE_CRITERIA.md` |
+| ¿Qué nivel de accesibilidad se exige? | `product/ACCESSIBILITY.md` |
+| ¿Qué tokens y componentes de UI se usan? | `design/DESIGN_SYSTEM.md` |
+| ¿Cómo se ve y suena el producto, y cómo se acepta un asset? | `design/ART_DIRECTION.md` |
 | ¿Qué viene después? | `roadmap/` |
 
 ## 5. Estados
