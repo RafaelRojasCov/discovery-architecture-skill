@@ -67,7 +67,7 @@ case "$TARGET" in
     dest="$HOME/.gemini/config/plugins/discovery-architecture"
     backup "$dest"
     run mkdir -p "$dest"
-    run cp -R "$SRC/plugin.json" "$SRC/README.md" "$SRC/skills" "$SRC/agents" "$dest/"
+    run cp -R "$SRC/plugin.json" "$SRC/README.md" "$SRC/README.es-CL.md" "$SRC/skills" "$SRC/agents" "$dest/"
     echo "Plugin → $dest"
     echo "Listo. Recarga la ventana o reinicia Antigravity."
     ;;

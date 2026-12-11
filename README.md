@@ -1,22 +1,29 @@
 # Discovery & Architecture
 
-Skill para agentes de código que conduce la fase de **Discovery & Architecture**
-de cualquier proyecto de software y genera documentación con trazabilidad
-completa: registro de decisiones, PRD, requerimientos funcionales y no
-funcionales, reglas de negocio, glosario, riesgos, accesibilidad, ADR, modelo de
-dominio, datos, contratos, seguridad, pruebas, roadmap y backlog, más los
-documentos que el proyecto necesite (multi-tenant, pagos, IA, integraciones,
-regulación, design system, marca, dirección de arte para videojuegos…).
+**English** · [Español (Chile)](README.es-CL.md)
 
-En cada punto no confirmado, el agente **investiga la opción más recomendada** y
-la plantea como pregunta interactiva, con la recomendación como primera opción.
-Nada se da por aprobado sin una respuesta explícita.
+A skill for coding agents that drives the **Discovery & Architecture** phase of
+any software project and produces fully traceable documentation: decision
+register, PRD, functional and non-functional requirements, business rules,
+glossary, risks, accessibility, ADRs, domain model, data, contracts, security,
+testing, roadmap and backlog, plus whatever extra documents the project needs
+(multi-tenancy, payments, AI, integrations, regulation, design system, brand,
+art direction for video games…).
 
-Funciona en **Claude Code**, **Antigravity** y **Gemini CLI**. Puede usar los
-revisores de [EGM](https://github.com/google/elephant-goldfish-model) para
-revisar los documentos con ojos frescos (opcional).
+At every unconfirmed point, the agent **researches the most recommended option**
+and presents it as an interactive question, with the recommendation as the first
+choice. Nothing is treated as approved without an explicit answer.
 
-## Instalación
+It works in **Claude Code**, **Antigravity** and **Gemini CLI**. It can use the
+[EGM](https://github.com/google/elephant-goldfish-model) reviewers to review the
+documents with fresh eyes (optional).
+
+> **Language.** The skill's own instructions are written in Spanish. The
+> documents it generates follow the language of your conversation (it is one of
+> the settings fixed at the start of the process), so you can work in English.
+> Identifiers, entities, enums and code are in English by default.
+
+## Installation
 
 ### Claude Code (plugin)
 
@@ -25,19 +32,19 @@ claude plugin marketplace add RafaelRojasCov/discovery-architecture-skill
 claude plugin install discovery-architecture@discovery-architecture
 ```
 
-Con un clon local: `claude plugin marketplace add /ruta/al/clon`.
+With a local clone: `claude plugin marketplace add /path/to/clone`.
 
-### Antigravity (CLI `agy`, App, extensión de VS Code)
+### Antigravity (`agy` CLI, App, VS Code extension)
 
 ```sh
 agy plugin install https://github.com/RafaelRojasCov/discovery-architecture-skill
 ```
 
-Sin `agy`: clona el repo y ejecuta `./install.sh antigravity` (copia el plugin a
-`~/.gemini/config/plugins/discovery-architecture/`). Recarga la ventana.
+Without `agy`: clone the repo and run `./install.sh antigravity` (it copies the
+plugin to `~/.gemini/config/plugins/discovery-architecture/`). Reload the window.
 
-El Antigravity IDE standalone no expone subagentes: el skill funciona, pero
-investiga en el mismo hilo y omite la revisión con EGM.
+The standalone Antigravity IDE does not expose subagents: the skill still works,
+but it researches in the same thread and skips the EGM review.
 
 ### Gemini CLI
 
@@ -47,65 +54,70 @@ cd discovery-architecture-skill
 ./install.sh gemini
 ```
 
-Instala el skill en `~/.agents/skills/` y los subagentes en `~/.gemini/agents/`.
-Comprueba con `/skills` en una sesión nueva.
+This installs the skill in `~/.agents/skills/` and the subagents in
+`~/.gemini/agents/`. Check with `/skills` in a new session.
 
-### Instalación manual en Claude Code (sin plugin)
+### Manual installation in Claude Code (no plugin)
 
 ```sh
 ./install.sh claude
 ```
 
-`install.sh` acepta `--dry-run`. Si un destino ya existe, lo mueve a
-`~/.discovery-architecture-backups/<fecha>/`; nunca borra nada.
+`install.sh` accepts `--dry-run`. If a destination already exists, it moves it to
+`~/.discovery-architecture-backups/<date>/`; it never deletes anything.
 
-### EGM (opcional, para la revisión Goldfish)
+### EGM (optional, for the Goldfish review)
 
-- Claude Code: `claude plugin marketplace add google/elephant-goldfish-model` y
+- Claude Code: `claude plugin marketplace add google/elephant-goldfish-model` and
   `claude plugin install egm@egm`
 - Antigravity: `agy plugin install https://github.com/google/elephant-goldfish-model`
-- Gemini CLI: EGM no lo soporta; el skill omite ese paso.
+- Gemini CLI: EGM does not support it; the skill skips that step.
 
-## Uso
+## Usage
 
-Abre el agente en la carpeta del proyecto (vacía o con código) y pide:
+Open the agent in the project folder (empty or with code) and ask:
 
-- «Haz el discovery y la arquitectura de esta aplicación» (adjunta la
-  especificación si la tienes), o
-- «Retoma el discovery de este proyecto».
+- "Do the discovery and architecture for this application" (attach the
+  specification if you have one), or
+- "Resume the discovery for this project".
 
-En Claude Code también puedes escribir `/discovery-architecture`.
+In Claude Code you can also type `/discovery-architecture`.
 
-El agente:
+The agent:
 
-1. Fija contigo la configuración del proceso (rol aprobador, fases, códigos de
-   bloqueo, idioma, tamaño de la documentación) y qué documentos aplican.
-2. Revisa el código y la documentación que ya existan (los adopta o migra, nunca
-   los sobrescribe).
-3. Extrae las decisiones abiertas, las investiga y te las pregunta por lotes.
-4. Redacta y propaga cada decisión a todos los documentos afectados.
-5. Audita la coherencia con `scripts/check_traceability.py` y un subagente.
-6. Opcionalmente, pide una revisión con EGM.
+1. Agrees with you on the process settings (approver role, phases, blocking
+   codes, language, documentation size) and which documents apply.
+2. Reviews any existing code and documentation (it adopts or migrates them, and
+   never overwrites them).
+3. Extracts the open decisions, researches them and asks you in batches.
+4. Drafts each decision and propagates it to every affected document.
+5. Audits consistency with `scripts/check_traceability.py` and a subagent.
+6. Optionally asks for an EGM review.
 
-Verificación independiente de la trazabilidad:
+Independent traceability check:
 
 ```sh
-python3 skills/discovery-architecture/scripts/check_traceability.py <ruta>/docs
+python3 skills/discovery-architecture/scripts/check_traceability.py <path>/docs
 ```
 
-## Estructura
+## Structure
 
 ```
-plugin.json                      manifiesto portable (Antigravity)
-.claude-plugin/                  manifiesto, marketplace y adaptadores de agentes para Claude Code
-agents/                          definición canónica de los subagentes (todos los entornos)
-skills/discovery-architecture/   SKILL.md, references/ y scripts/
-install.sh                       instalación manual por entorno
+plugin.json                      portable manifest (Antigravity)
+.claude-plugin/                  manifest, marketplace and agent adapters for Claude Code
+agents/                          canonical subagent definitions (all environments)
+skills/discovery-architecture/   SKILL.md, references/ and scripts/
+install.sh                       manual installation per environment
 ```
 
-Para cambiar el comportamiento edita solo `skills/` y `agents/`; los
-adaptadores de `.claude-plugin/agents/` solo fijan herramientas.
+To change the behavior, edit only `skills/` and `agents/`; the adapters in
+`.claude-plugin/agents/` only set the tools.
 
-## Licencia
+## Documentation languages
 
-MIT © 2026 Rafael Rojas. Ver [LICENSE](LICENSE).
+- [English](README.md) (primary)
+- [Español (Chile)](README.es-CL.md) (secondary)
+
+## License
+
+MIT © 2026 Rafael Rojas. See [LICENSE](LICENSE).
