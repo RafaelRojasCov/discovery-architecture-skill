@@ -2,6 +2,8 @@
 
 [English](README.md) · **Español (Chile)**
 
+[![As seen on Open Source Alternatives](https://www.opensourcealternatives.to/badge-osa.svg)](https://www.opensourcealternatives.to)
+
 Skill para agentes de código que conduce la fase de **Discovery & Architecture**
 de cualquier proyecto de software y genera documentación con trazabilidad
 completa: registro de decisiones, PRD, requerimientos funcionales y no
