@@ -290,8 +290,18 @@ Termina con métricas de éxito del primer hito (go/no-go) y matriz de trazabili
 
 ## ROADMAP.md / BACKLOG.md
 
-- Roadmap: resumen de fases, cronograma estimado, por fase: objetivo, entregables,
-  **criterios de salida**, decisiones que deben estar cerradas antes de empezar.
+- Roadmap: resumen de fases y, por fase: objetivo, entregables, **criterios de
+  salida**, decisiones que deben estar cerradas antes de empezar.
+- **El avance se mide en requerimientos y funcionalidades, no en tiempo.** Sin
+  fechas, duraciones, cronogramas ni diagramas de Gantt. El roadmap muestra:
+  - la regla que hace «hecho», «parcial» o «pendiente» a cada FR, BR y NFR (p. ej.
+    un FR está hecho cuando sus AC pasan en su suite);
+  - por fase, cuántos FR, BR, NFR e ítems de setup hay en cada estado;
+  - por slice, sus FR y cuántos están hechos.
+- Los hitos de decisión se nombran por evento («al terminar el spike»), no por fecha.
+  Lo que mueve el plan son condiciones (un spike que falla, una DEC abierta).
+- Si el aprobador pide una estimación de tiempo, se da en la conversación, no en el
+  roadmap.
 - Backlog por fase y slice vertical:
 
 ```markdown

@@ -34,7 +34,7 @@ frecuente de este proceso.
 11. **testing/ACCEPTANCE_CRITERIA.md:** AC nuevos o modificados; marca
     `[P: DEC-xxx]` los que dependen de decisiones abiertas.
 12. **roadmap/:** BL nuevos o cambiados; columna «DEC abierta»; criterios de
-    salida de fase.
+    salida de fase; conteos de avance por requerimiento (FR, BR y NFR por estado).
 13. **RISKS.md:** riesgos que la decisión crea, cierra o cambia de P/I.
 14. **Cabeceras:** añade la sesión a la línea «Estado» de cada documento tocado
     (`actualizado AAAA-MM-DD: <resumen>`).
