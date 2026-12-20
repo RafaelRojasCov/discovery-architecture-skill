@@ -2,8 +2,6 @@
 
 **English** · [Español (Chile)](README.es-CL.md)
 
-[![As seen on Open Source Alternatives](https://www.opensourcealternatives.to/badge-osa.svg)](https://www.opensourcealternatives.to)
-
 A skill for coding agents that drives the **Discovery & Architecture** phase of
 any software project and produces fully traceable documentation: decision
 register, PRD, functional and non-functional requirements, business rules,
